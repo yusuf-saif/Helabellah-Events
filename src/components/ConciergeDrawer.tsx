@@ -169,17 +169,17 @@ export function ConciergeDrawer() {
       className="fixed inset-0 m-0 ml-auto h-dvh max-h-dvh w-full max-w-xl bg-surface text-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs open:flex open:flex-col p-0 border-l border-border-subtle"
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-border-subtle px-6 py-5 bg-foreground text-white">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full gold-gradient text-foreground">
+      <div className="flex items-center justify-between border-b border-white/10 px-6 py-5 bg-plum text-white">
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full mauve-pill-gradient text-plum">
             <Sparkles className="h-4 w-4" />
           </span>
           <div>
-            <h2 id="concierge-title" className="font-serif text-xl font-semibold tracking-tight">
-              Helabellah AI Event Concierge
+            <h2 id="concierge-title" className="text-base uppercase tracking-[0.14em] font-light">
+              Helabellah <span className="font-semibold text-mauve-light">Estimator</span>
             </h2>
-            <p className="text-xs text-zinc-400">
-              Instant Budget Architecture &amp; Planning Brief
+            <p className="text-[11px] text-zinc-300">
+              Indicative Budget &amp; Planning Brief
             </p>
           </div>
         </div>
@@ -194,21 +194,21 @@ export function ConciergeDrawer() {
       </div>
 
       {/* Step Indicator */}
-      <div className="grid grid-cols-3 border-b border-border-subtle bg-background px-6 py-3 text-xs font-medium">
+      <div className="grid grid-cols-3 border-b border-border-subtle bg-lavender px-6 py-3 text-[11px] uppercase tracking-[0.15em] font-medium">
         {[
           { n: 1, label: "1. Parameters" },
-          { n: 2, label: "2. AI Estimate" },
+          { n: 2, label: "2. Estimate" },
           { n: 3, label: "3. Save & Send" },
         ].map((item) => (
           <div
             key={item.n}
             className={`flex items-center gap-1.5 ${
-              step >= item.n ? "text-foreground font-semibold" : "text-muted"
+              step >= item.n ? "text-plum font-semibold" : "text-foreground/50"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                step >= item.n ? "bg-gold" : "bg-zinc-300"
+                step >= item.n ? "bg-mauve" : "bg-zinc-300"
               }`}
             />
             {item.label}
@@ -335,8 +335,8 @@ export function ConciergeDrawer() {
 
         {step === 2 && (
           <div className="space-y-6">
-            <div className="rounded-xl bg-foreground p-6 text-white border border-gold/40">
-              <p className="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">
+            <div className="rounded-[22px] bg-plum p-6 text-white border border-mauve/40">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-mauve-light font-medium mb-1">
                 Indicative Production Range
               </p>
               <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums">
@@ -503,7 +503,7 @@ export function ConciergeDrawer() {
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors cursor-pointer"
+            className="h-12 inline-flex items-center gap-2 rounded-full mauve-pill-gradient px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-plum hover:opacity-95 transition-opacity cursor-pointer"
           >
             Generate Estimate
             <ArrowRight className="h-4 w-4" />
@@ -514,7 +514,7 @@ export function ConciergeDrawer() {
           <button
             type="button"
             onClick={() => setStep(3)}
-            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors cursor-pointer"
+            className="h-12 inline-flex items-center gap-2 rounded-full mauve-pill-gradient px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-plum hover:opacity-95 transition-opacity cursor-pointer"
           >
             Save &amp; Send Brief
             <ArrowRight className="h-4 w-4" />
@@ -526,7 +526,7 @@ export function ConciergeDrawer() {
             type="submit"
             form="concierge-lead-form"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors disabled:opacity-60 cursor-pointer"
+            className="h-12 inline-flex items-center gap-2 rounded-full mauve-pill-gradient px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-plum hover:opacity-95 transition-opacity disabled:opacity-60 cursor-pointer"
           >
             {submitting ? "Submitting..." : "Lock In Estimate"}
             <ArrowRight className="h-4 w-4" />

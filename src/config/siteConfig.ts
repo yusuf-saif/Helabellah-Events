@@ -7,7 +7,7 @@ export interface ServiceItem {
   category: EventCategory;
   shortDescription: string;
   deliverables: string[];
-  bentoSpan?: "wide" | "standard";
+  badge?: string;
 }
 
 export interface ServiceTier {
@@ -58,8 +58,8 @@ export const siteConfig = {
     whatsappNumber: "2348131269444",
     whatsappDefaultMessage:
       "Hello Helabellah Events, I would like to inquire about an event.",
-    email: "Helabellahempireltd@gmail.com",
-    officeHours: "Mon – Sat: 9:00 AM – 6:00 PM WAT",
+    email: "[domain email]",
+    officeHours: "Mon – Sat: 9:00 AM – 6:00 PM · Sun: Closed",
     responsePromise: "We reply within 24 hours",
     yearFounded: "[YEAR FOUNDED]",
     yearsInBusiness: "[YEARS IN BUSINESS]",
@@ -71,146 +71,222 @@ export const siteConfig = {
       instagram: "https://instagram.com/helabellahevents",
       facebook: "https://facebook.com/helabellahevents",
       tiktok: "https://tiktok.com/@helabellahevents",
-      linkedin: "https://linkedin.com/company/helabellah-events",
     },
     webhookUrl: "",
   },
 
   navLinks: [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
+    { label: "Our Services", href: "/services" },
     { label: "Portfolio", href: "/portfolio" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "About Us", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
   ],
 
   hero: {
-    eyebrow: "ABUJA · PROTOCOL-GRADE EVENT ARCHITECTURE",
-    headline: "Quietly Extraordinary Events, Engineered in Abuja.",
+    eyebrow: "— LUXURY EVENT PLANNING · ABUJA",
+    headlineLead: "CURATING MOMENTS WITH",
+    headlineEmphasis: "FLAWLESS PRECISION",
     subheadline:
-      "From royal weddings to diplomatic summits, Helabellah Events pairs warm Nigerian hospitality with architectural precision.",
-    primaryCta: "Plan Your Event",
-    secondaryCta: "View Our Work",
+      "From luxury weddings to high-profile corporate summits in Abuja and beyond, we bring your vision to life from concept to curtain call.",
+    primaryCta: "PLAN YOUR EVENT",
+    secondaryCta: "EXPLORE OUR WORK",
+    slides: [
+      {
+        id: "slide-1",
+        label: "[HERO PHOTO 01 — Grand Ballroom]",
+        category: "Weddings",
+      },
+      {
+        id: "slide-2",
+        label: "[HERO PHOTO 02 — Diplomatic Summit]",
+        category: "Corporate",
+      },
+      {
+        id: "slide-3",
+        label: "[HERO PHOTO 03 — Private Gala]",
+        category: "Social",
+      },
+      {
+        id: "slide-4",
+        label: "[HERO PHOTO 04 — Stage & Lighting]",
+        category: "Production",
+      },
+    ],
+    chips: ["Weddings", "Corporate", "Social", "Production"] as EventCategory[],
   },
 
   trustMetrics: [
-    { value: "150+", label: "Events Executed" },
-    { value: "100%", label: "On-Time Delivery" },
-    { value: "50+", label: "Partner Venues in FCT" },
-    { value: "10k+", label: "Guests Hosted" },
+    { value: "[X]+", label: "Events Delivered" },
+    { value: "[X]", label: "Partner Venues in the FCT" },
   ],
 
   partnerVenues: [
-    "[PARTNER VENUE 01 — e.g. Transcorp Hilton Abuja]",
-    "[PARTNER VENUE 02 — e.g. Abuja Continental]",
-    "[PARTNER VENUE 03 — e.g. Fraser Suites Abuja]",
-    "[PARTNER VENUE 04 — e.g. Maitama Private Estate]",
+    "[PARTNER VENUE 01]",
+    "[PARTNER VENUE 02]",
+    "[PARTNER VENUE 03]",
+    "[PARTNER VENUE 04]",
   ],
+
+  tickerItems: [
+    "Luxury Weddings",
+    "Diplomatic Protocol",
+    "Stage Architecture",
+    "Bespoke Floral Design",
+    "Corporate Summits",
+    "VIP Guest Concierge",
+  ],
+
+  welcome: {
+    eyebrow: "— HELLO THERE",
+    headingLead: "WELCOME TO",
+    headingEmphasis: "HELABELLAH",
+    body: "Helabellah Events is an Abuja event architecture and management firm. We blend warm Nigerian hospitality with minute-by-minute technical execution, from traditional weddings in Maitama to high-security diplomatic summits in the Central Business District.",
+    values: [
+      {
+        number: "01",
+        title: "Precision",
+        description: "Master-engineered run-of-show timelines with zero friction.",
+      },
+      {
+        number: "02",
+        title: "Cultural Grace",
+        description: "Warm Nigerian hospitality tailored to every tradition.",
+      },
+      {
+        number: "03",
+        title: "Flawless Execution",
+        description: "Calm onsite command from setup to curtain call.",
+      },
+    ],
+  },
 
   coreServices: [
     {
       id: "weddings",
       number: "01",
-      title: "Full-Service Wedding Planning",
+      title: "Weddings",
       category: "Weddings" as EventCategory,
-      bentoSpan: "wide" as const,
+      badge: "POPULAR",
       shortDescription:
-        "Venue sourcing, vendor curation, traditional & white wedding coordination crafted with cultural grace and modern luxury.",
+        "Venue sourcing, vendor curation, traditional and white wedding coordination, Nikkah.",
       deliverables: [
         "Traditional & White Wedding Architecture",
-        "Bespoke Decor & Floral Direction",
-        "Vendor Contract & Budget Management",
-        "Bridal Concierge & Guest Hospitality",
+        "Nikkah & Reception Coordination",
+        "Bespoke Floral & Spatial Styling",
       ],
     },
     {
       id: "corporate",
       number: "02",
-      title: "Corporate & Government Events",
+      title: "Corporate & Government",
       category: "Corporate" as EventCategory,
-      bentoSpan: "standard" as const,
       shortDescription:
-        "Conferences, AGMs, product launches, diplomatic dinners, and protocol management executed to international standards.",
+        "Conferences, AGMs, product launches, diplomatic dinners, protocol management.",
       deliverables: [
-        "Diplomatic & VIP Protocol Management",
-        "Keynote Stage, AV & Live Streaming",
-        "Delegate Registration & Accreditation",
-        "Executive Hospitality & Branding",
+        "Diplomatic & VIP Protocol",
+        "Keynote Stage & AV Production",
+        "Delegate Accreditation",
       ],
     },
     {
       id: "social",
       number: "03",
-      title: "Social & Milestone Celebrations",
+      title: "Social & Milestone",
       category: "Social" as EventCategory,
-      bentoSpan: "standard" as const,
       shortDescription:
-        "Luxury birthdays, anniversaries, bridal showers, and private dinners designed around unforgettable guest experiences.",
+        "Birthdays, anniversaries, bridal showers, private dinners.",
       deliverables: [
-        "Thematic Concept & Spatial Styling",
-        "Curated Entertainment & Mixology",
-        "Custom Invitations & RSVP Concierge",
-        "Intimate & Grand Banquet Production",
+        "Thematic Concept & Styling",
+        "Fine Dining & Mixology",
+        "Private Residence Transformations",
       ],
     },
     {
       id: "production",
       number: "04",
-      title: "Event Production & Day-Of Coordination",
+      title: "Production & Day-Of",
       category: "Production" as EventCategory,
-      bentoSpan: "wide" as const,
       shortDescription:
-        "Stage design, ambient lighting, sound engineering, and run-of-show execution for hosts who demand zero friction.",
+        "Stage design, ambient lighting, sound engineering, run-of-show.",
       deliverables: [
-        "3D Stage Design & Custom Fabrication",
-        "Concert-Grade Sound & Ambient Lighting",
-        "Minute-by-Minute Run-of-Show Cueing",
-        "Onsite Crisis & Logistics Command",
+        "3D Stage & Custom Fabrication",
+        "Sound & Ambient Lighting",
+        "Minute-by-Minute Cueing",
+      ],
+    },
+    {
+      id: "addons",
+      number: "05",
+      title: "Add-Ons",
+      category: "Production" as EventCategory,
+      badge: "NEW",
+      shortDescription:
+        "Guest RSVP and concierge, security and diplomatic protocol, custom decor and stage fabrication, audiovisual and live broadcast.",
+      deliverables: [
+        "Guest RSVP & Concierge",
+        "Security & Diplomatic Protocol",
+        "Audiovisual & Live Broadcast",
       ],
     },
   ] satisfies ServiceItem[],
+
+  whyChooseUs: [
+    {
+      title: "Transparent Budgeting",
+      description: "Clear cost planning and vetted vendor contracting.",
+    },
+    {
+      title: "Vetted Vendor Network",
+      description: "Abuja's trusted venues, florists, and technical crews.",
+    },
+    {
+      title: "Onsite Command Team",
+      description:
+        "Every entrance, course, and lighting cue managed on the day.",
+    },
+  ],
 
   serviceTiers: [
     {
       id: "coordination",
       name: "Tier 1: Day-Of Coordination",
       tagline:
-        "For hosts who have booked their vendors and need seamless, authoritative onsite execution.",
+        "For hosts who have booked their vendors and need seamless onsite execution.",
       priceFromNGN: 850000,
       features: [
-        "Comprehensive vendor handover 4 weeks prior",
+        "Vendor handover 4 weeks prior",
         "Master run-of-show & timeline engineering",
         "Full rehearsal direction & cue management",
-        "Dedicated lead coordinator + 2 onsite assistants",
-        "Emergency kit & real-time vendor troubleshooting",
+        "Lead coordinator + 2 onsite assistants",
+        "Emergency kit & real-time troubleshooting",
       ],
     },
     {
       id: "partial",
       name: "Tier 2: Partial Planning & Styling",
       tagline:
-        "Ideal for clients who have secured a venue and need design direction, vendor gap-filling, and timeline control.",
+        "For clients who have secured a venue and need design direction and vendor gap-filling.",
       priceFromNGN: 2200000,
       features: [
         "Everything in Day-Of Coordination",
-        "Curated moodboard & spatial styling direction",
-        "Sourcing & vetting of up to 5 remaining vendors",
-        "Monthly planning check-ins & budget tracking",
-        "Floorplan design & seating architecture",
+        "Curated moodboard & spatial styling",
+        "Sourcing & vetting of up to 5 vendors",
+        "Monthly check-ins & budget tracking",
+        "Floorplan & seating architecture",
       ],
     },
     {
       id: "full",
       name: "Tier 3: Bespoke Full-Service Production",
       tagline:
-        "End-to-end white-glove planning, budgeting, custom design, and full onsite production team.",
+        "End-to-end white-glove planning, budgeting, custom design, and full onsite team.",
       priceFromNGN: 4500000,
       featured: true,
       features: [
-        "Unlimited consultations & dedicated Lead Producer",
-        "Complete venue scouting & contract negotiation",
-        "Custom 3D stage, floral & lighting architecture",
-        "Full guest RSVP, protocol & security coordination",
+        "Unlimited consultations & Lead Producer",
+        "Venue scouting & contract negotiation",
+        "Custom 3D stage, floral & lighting design",
+        "Guest RSVP, protocol & security coordination",
         "Full onsite command team (6+ specialists)",
       ],
     },
@@ -270,24 +346,24 @@ export const siteConfig = {
 
   addOnCapabilities: [
     {
-      title: "Guest RSVP & Concierge Management",
+      title: "Guest RSVP & Concierge",
       description:
-        "Digital invitations, seating allocation, dietary tracking, and VIP airport/hotel transfers.",
+        "Digital invitations, seating allocation, and VIP hotel/airport transfers.",
     },
     {
       title: "Security & Diplomatic Protocol",
       description:
-        "Vetted close-protection detail, VVIP arrival choreography, and access-control accreditation.",
+        "Vetted close-protection detail and VVIP arrival choreography.",
     },
     {
       title: "Custom Decor & Stage Fabrication",
       description:
-        "Bespoke carpentry, floral installations, LED walls, and luxury tablescape rentals.",
+        "Bespoke carpentry, floral installations, and luxury tablescapes.",
     },
     {
       title: "Audiovisual & Live Broadcast",
       description:
-        "Line-array acoustics, intelligent lighting rigs, multi-cam switching, and hybrid streaming.",
+        "Line-array acoustics, intelligent lighting, and hybrid streaming.",
     },
   ],
 
@@ -303,15 +379,14 @@ export const siteConfig = {
       date: "[EVENT DATE]",
       featuredOnHome: true,
       brief:
-        "A two-day traditional and white wedding celebration featuring suspended floral chandeliers, custom gold-accented stage architecture, and seamless 650-guest banquet service.",
+        "A two-day traditional and white wedding celebration featuring suspended floral chandeliers, custom stage architecture, and seamless 650-guest banquet service.",
       deliverables: [
         "Full-Service Planning",
         "Custom Floral & Stage Design",
         "VIP Protocol & Security",
       ],
       testimonial: {
-        quote:
-          "[CLIENT TESTIMONIAL — Replace with verified quote from this couple.]",
+        quote: "[CLIENT TESTIMONIAL — Replace with verified quote.]",
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
@@ -338,8 +413,7 @@ export const siteConfig = {
         "Delegate Accreditation",
       ],
       testimonial: {
-        quote:
-          "[CLIENT TESTIMONIAL — Replace with verified quote from the organizing committee.]",
+        quote: "[CLIENT TESTIMONIAL — Replace with verified quote.]",
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
@@ -366,8 +440,7 @@ export const siteConfig = {
         "Live Orchestra Production",
       ],
       testimonial: {
-        quote:
-          "[CLIENT TESTIMONIAL — Replace with verified quote from the celebrant.]",
+        quote: "[CLIENT TESTIMONIAL — Replace with verified quote.]",
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
@@ -393,8 +466,7 @@ export const siteConfig = {
         "Press & Media Lounge",
       ],
       testimonial: {
-        quote:
-          "[CLIENT TESTIMONIAL — Replace with verified quote from brand lead.]",
+        quote: "[CLIENT TESTIMONIAL — Replace with verified quote.]",
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
@@ -436,7 +508,7 @@ export const siteConfig = {
     {
       id: "t1",
       quote:
-        "Helabellah Events turned our 600-guest Abuja wedding into a calm, breathtaking experience. Every transition was effortless, and our families were treated like royalty.",
+        "Helabellah Events turned our Abuja wedding into a calm, breathtaking experience. Every transition was effortless, and our families were treated like royalty.",
       clientName: "[CLIENT NAME — Wedding]",
       eventType: "Full-Service Wedding · Maitama",
       avatarLabel: "AK",
@@ -445,7 +517,7 @@ export const siteConfig = {
     {
       id: "t2",
       quote:
-        "Their protocol and AV precision for our 400-delegate summit was unmatched. Zero delays, crisp stage production, and complete peace of mind for our executive board.",
+        "Their protocol and AV precision for our corporate summit was unmatched. Zero delays, crisp stage production, and complete peace of mind.",
       clientName: "[CLIENT NAME — Corporate]",
       eventType: "Corporate Summit · Central Business District",
       avatarLabel: "CO",
@@ -463,22 +535,22 @@ export const siteConfig = {
   ] satisfies TestimonialItem[],
 
   about: {
-    founderName: "[FOUNDER NAME]",
-    founderTitle: "Founder & Principal Producer",
+    founderName: "[NAME — Founder]",
+    founderTitle: "[ROLE — Principal Producer]",
     team: [
       {
-        name: "[TEAM MEMBER 01]",
-        role: "Lead Event Architect",
+        name: "[NAME — Specialist 01]",
+        role: "[ROLE — Lead Event Architect]",
         bio: "Specializes in multi-day luxury weddings and spatial design.",
       },
       {
-        name: "[TEAM MEMBER 02]",
-        role: "Head of Protocol & Corporate",
+        name: "[NAME — Specialist 02]",
+        role: "[ROLE — Head of Protocol & Corporate]",
         bio: "Oversees diplomatic, government, and executive summit logistics.",
       },
       {
-        name: "[TEAM MEMBER 03]",
-        role: "Technical & Stage Director",
+        name: "[NAME — Specialist 03]",
+        role: "[ROLE — Technical & Stage Director]",
         bio: "Leads 3D stage fabrication, acoustics, and show-calling.",
       },
     ],

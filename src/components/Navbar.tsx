@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone, Clock } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/config/siteConfig";
 import { useConcierge } from "./ConciergeContext";
@@ -14,124 +14,106 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const isHome = pathname === "/";
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const transparentHero = isHome && !scrolled;
-
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-        transparentHero
-          ? "bg-transparent border-b border-white/10 text-white"
-          : "bg-background/90 backdrop-blur-md border-b border-border-subtle text-foreground"
-      }`}
-    >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-500 ${
-          scrolled ? "h-16" : "h-20"
-        }`}
-      >
-        <Link
-          href="/"
-          className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-        >
-          <div
-            className={`flex h-9 w-9 items-center justify-center rounded-[4px] border font-serif text-base font-normal tracking-tight transition-colors ${
-              transparentHero
-                ? "bg-white/10 text-gold-light border-gold/40"
-                : "bg-foreground text-gold-light border-gold/40"
-            }`}
+    <header className="sticky top-0 z-40">
+      {/* Top Utility Bar */}
+      <div className="bg-plum text-zinc-200 text-[11px] py-2 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+        <div className="mx-auto max-w-7xl flex items-center justify-between">
+          <span className="flex items-center gap-1.5 tracking-wide">
+            <Clock className="h-3 w-3 text-gold" />
+            {siteConfig.brand.officeHours}
+          </span>
+          <a
+            href={`tel:${siteConfig.brand.phone.replace(/\s+/g, "")}`}
+            className="flex items-center gap-1.5 font-medium hover:text-mauve-light transition-colors"
           >
-            HE
-          </div>
-          <div className="leading-none">
-            <span
-              className={`block font-serif text-lg font-medium tracking-wide ${
-                transparentHero ? "text-white" : "text-foreground"
-              }`}
-            >
-              Helabellah Events
-            </span>
-            <span
-              className={`block text-[10px] font-medium uppercase tracking-[0.26em] ${
-                transparentHero ? "text-zinc-300" : "text-muted"
-              }`}
-            >
-              Abuja · FCT
-            </span>
-          </div>
-        </Link>
-
-        <nav
-          aria-label="Main Navigation"
-          className="hidden md:flex items-center gap-8"
-        >
-          {siteConfig.navLinks.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`editorial-link text-xs uppercase tracking-[0.2em] font-medium transition-colors ${
-                  active
-                    ? transparentHero
-                      ? "text-gold-light"
-                      : "text-foreground"
-                    : transparentHero
-                      ? "text-zinc-200 hover:text-white"
-                      : "text-muted hover:text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden md:flex items-center">
-          <button
-            type="button"
-            onClick={() => openConcierge()}
-            className={`rounded-[4px] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer ${
-              transparentHero
-                ? "bg-gold text-foreground hover:bg-gold-light"
-                : "bg-foreground text-gold-light hover:bg-gold hover:text-foreground"
-            }`}
-          >
-            Plan Your Event
-          </button>
+            <Phone className="h-3 w-3 text-gold" />
+            {siteConfig.brand.phone}
+          </a>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open navigation menu"
-          className="md:hidden rounded-[4px] p-2"
-        >
-          <Menu className="h-6 w-6" />
-        </button>
       </div>
 
-      {/* Full-screen Mobile Overlay */}
+      {/* Main White Nav */}
+      <div
+        className={`border-b border-border-subtle transition-all duration-300 ${
+          scrolled
+            ? "bg-white/95 backdrop-blur-md shadow-xs"
+            : "bg-white"
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
+          <Link href="/" className="leading-none group">
+            <span className="block font-serif italic text-2xl sm:text-3xl font-normal text-plum">
+              Helabellah
+            </span>
+            <span className="block text-[9px] font-medium uppercase tracking-[0.32em] text-foreground/70 mt-0.5">
+              EVENTS · ABUJA
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Main Navigation"
+            className="hidden md:flex items-center gap-8"
+          >
+            {siteConfig.navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-[11px] uppercase tracking-[0.2em] font-medium transition-colors ${
+                    active
+                      ? "text-plum font-semibold underline decoration-mauve decoration-2 underline-offset-8"
+                      : "text-foreground/75 hover:text-plum"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="hidden md:flex items-center">
+            <button
+              type="button"
+              onClick={() => openConcierge()}
+              className="h-12 rounded-full bg-plum px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-white hover:bg-mauve hover:text-plum transition-colors cursor-pointer"
+            >
+              Plan Your Event
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation menu"
+            className="md:hidden rounded-full p-2 text-plum"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+        </div>
+      </div>
+
+      {/* Full-Screen Mobile Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 bg-foreground text-white flex flex-col justify-between p-6 noise-overlay"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 bg-plum text-white flex flex-col justify-between p-6"
           >
             <div className="flex items-center justify-between">
-              <span className="font-serif text-xl text-gold-light">
-                Helabellah Events
+              <span className="font-serif italic text-2xl text-mauve-light">
+                Helabellah
               </span>
               <button
                 type="button"
@@ -147,18 +129,14 @@ export function Navbar() {
               {siteConfig.navLinks.map((link, idx) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: 0.06 * idx,
-                    duration: 0.5,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                  transition={{ delay: 0.05 * idx, duration: 0.45 }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="font-serif text-4xl font-light tracking-tight text-white hover:text-gold-light transition-colors"
+                    className="text-2xl font-light uppercase tracking-[0.14em] text-white hover:text-mauve-light transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -172,7 +150,7 @@ export function Navbar() {
                 setMobileOpen(false);
                 openConcierge();
               }}
-              className="w-full rounded-[4px] bg-gold px-6 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-foreground"
+              className="h-12 w-full rounded-full mauve-pill-gradient text-xs font-semibold uppercase tracking-[0.2em] text-plum"
             >
               Plan Your Event
             </button>

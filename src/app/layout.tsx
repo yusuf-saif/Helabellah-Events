@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Montserrat, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
 import { ConciergeProvider } from "@/components/ConciergeContext";
@@ -9,19 +9,19 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { ConciergeDrawer } from "@/components/ConciergeDrawer";
 
-const cormorant = Cormorant_Garamond({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+  weight: ["200", "300", "400", "500", "600"],
   display: "swap",
-  variable: "--font-cormorant",
+  variable: "--font-montserrat",
 });
 
-const manrope = Manrope({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
+  style: ["italic"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-cormorant",
 });
 
 export const metadata: Metadata = {
@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.brand.name}`,
   },
   description:
-    "Understated luxury wedding planning, diplomatic summits, and protocol-grade event production in Abuja, FCT, Nigeria.",
+    "Luxury wedding planning, corporate summits, and protocol-grade event production in Abuja, FCT, Nigeria.",
   openGraph: {
     title: `${siteConfig.brand.name} — Luxury Event Planning in Abuja`,
     description:
-      "Quietly extraordinary events, engineered in Abuja. Weddings, diplomatic summits, and milestone celebrations.",
+      "Curating moments with flawless precision. Weddings, corporate summits, and milestone celebrations in Abuja & beyond.",
     type: "website",
     locale: "en_NG",
     images: [{ url: "/images/celebration-3d.jpg", width: 1200, height: 630 }],
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.brand.name} — Abuja Event Architecture`,
     description:
-      "Understated luxury wedding planning, diplomatic summits, and protocol-grade event production in Abuja.",
+      "Luxury wedding planning, corporate summits, and protocol-grade event production in Abuja.",
     images: ["/images/celebration-3d.jpg"],
   },
 };
@@ -79,9 +79,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-body-ink">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

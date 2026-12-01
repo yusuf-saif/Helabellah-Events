@@ -1,30 +1,20 @@
 "use client";
 
 import React from "react";
+import { siteConfig } from "@/config/siteConfig";
 
-interface MarqueeProps {
-  items?: string[];
-}
-
-const DEFAULT_ITEMS = [
-  "Full-Service Wedding Architecture",
-  "Diplomatic & Government Protocol",
-  "3D Stage & Spatial Design",
-  "Bespoke Floral Direction",
-  "Executive Summits & AGMs",
-  "Day-Of Command",
-];
-
-export function Marquee({ items = DEFAULT_ITEMS }: MarqueeProps) {
+export function Marquee() {
   return (
-    <div className="border-y hairline-gold bg-foreground text-gold-light py-3.5 overflow-hidden select-none">
-      <div className="animate-marquee flex items-center gap-10 text-[11px] uppercase tracking-[0.28em] font-medium">
-        {[...items, ...items].map((item, idx) => (
-          <span key={idx} className="flex items-center gap-10 whitespace-nowrap">
-            <span>{item}</span>
-            <span className="text-gold/60">—</span>
-          </span>
-        ))}
+    <div className="border-y border-border-subtle bg-lavender py-3.5 overflow-hidden select-none">
+      <div className="animate-marquee flex items-center gap-8 text-[11px] uppercase tracking-[0.26em] font-medium text-plum">
+        {[...siteConfig.tickerItems, ...siteConfig.tickerItems].map(
+          (item, idx) => (
+            <span key={idx} className="flex items-center gap-8 whitespace-nowrap">
+              <span>{item}</span>
+              <span className="text-mauve">✦</span>
+            </span>
+          )
+        )}
       </div>
     </div>
   );

@@ -17,9 +17,9 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="Chat with Helabellah Events on WhatsApp"
       onClick={() => trackEvent("whatsapp_clicked", { source: "floating_fab" })}
-      className="fixed bottom-4 left-4 z-30 inline-flex items-center gap-2 rounded-lg bg-foreground/95 border border-gold/40 px-3.5 py-2.5 text-xs font-semibold text-white shadow-lg hover:bg-gold hover:text-foreground transition-colors"
+      className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 rounded-full bg-plum border border-mauve/40 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-lg hover:bg-mauve hover:text-plum transition-colors"
     >
-      <MessageCircle className="h-4 w-4 text-gold-light" />
+      <MessageCircle className="h-4 w-4" />
       <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
