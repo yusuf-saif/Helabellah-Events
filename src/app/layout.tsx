@@ -32,18 +32,27 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://helabellahevents.com"),
   title: {
     default: `${siteConfig.brand.name} | Abuja's Premier Event Architecture & Management`,
     template: `%s | ${siteConfig.brand.name}`,
   },
   description:
-    "Luxury wedding planning, corporate summits, diplomatic protocol, and bespoke event production in Abuja, FCT, Nigeria.",
+    "Understated luxury wedding planning, diplomatic summits, and protocol-grade event production in Abuja, FCT, Nigeria.",
   openGraph: {
     title: `${siteConfig.brand.name} — Luxury Event Planning in Abuja`,
     description:
-      "Curating unforgettable moments with flawless precision. Weddings, corporate summits, and social celebrations in Abuja & beyond.",
+      "Quietly extraordinary events, engineered in Abuja. Weddings, diplomatic summits, and milestone celebrations.",
     type: "website",
     locale: "en_NG",
+    images: [{ url: "/images/celebration-3d.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brand.name} — Abuja Event Architecture`,
+    description:
+      "Understated luxury wedding planning, diplomatic summits, and protocol-grade event production in Abuja.",
+    images: ["/images/celebration-3d.jpg"],
   },
 };
 
@@ -54,11 +63,12 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "EventPlanner",
+    "@type": ["EventPlanner", "LocalBusiness"],
     name: siteConfig.brand.name,
     legalName: siteConfig.brand.legalName,
     telephone: siteConfig.brand.phone,
     email: siteConfig.brand.email,
+    openingHours: "Mo-Sa 09:00-18:00",
     address: {
       "@type": "PostalAddress",
       streetAddress: "A17 Mshel Estate, Teekay Street, Mshel Estate Lugbe",

@@ -7,7 +7,7 @@ export interface ServiceItem {
   category: EventCategory;
   shortDescription: string;
   deliverables: string[];
-  image: string;
+  bentoSpan?: "wide" | "standard";
 }
 
 export interface ServiceTier {
@@ -21,14 +21,21 @@ export interface ServiceTier {
 
 export interface PortfolioItem {
   id: string;
+  slug: string;
   title: string;
   category: EventCategory;
   location: string;
+  venue: string;
   guestCount: number;
   date: string;
-  image: string;
+  featuredOnHome?: boolean;
   brief: string;
   deliverables: string[];
+  testimonial: {
+    quote: string;
+    author: string;
+  };
+  gallerySlots: string[];
 }
 
 export interface TestimonialItem {
@@ -36,6 +43,7 @@ export interface TestimonialItem {
   quote: string;
   clientName: string;
   eventType: string;
+  avatarLabel: string;
   rating: number;
 }
 
@@ -44,21 +52,28 @@ export const siteConfig = {
     name: "Helabellah Events",
     legalName: "Helabellah Empire Ltd",
     tagline: "Abuja's Premier Event Architecture & Management",
-    address: "A17 Mshel Estate, Teekay Street, Mshel Estate Lugbe, Abuja, FCT, Nigeria",
+    address:
+      "A17 Mshel Estate, Teekay Street, Mshel Estate Lugbe, Abuja, FCT, Nigeria",
     phone: "+234 813 126 9444",
     whatsappNumber: "2348131269444",
     whatsappDefaultMessage:
       "Hello Helabellah Events, I would like to inquire about an event.",
     email: "Helabellahempireltd@gmail.com",
     officeHours: "Mon – Sat: 9:00 AM – 6:00 PM WAT",
+    responsePromise: "We reply within 24 hours",
+    yearFounded: "[YEAR FOUNDED]",
+    yearsInBusiness: "[YEARS IN BUSINESS]",
     geo: {
       latitude: 8.9667,
       longitude: 7.3667,
     },
-    // Replace with live Google Apps Script / Make / Resend webhook URL
+    socials: {
+      instagram: "https://instagram.com/helabellahevents",
+      facebook: "https://facebook.com/helabellahevents",
+      tiktok: "https://tiktok.com/@helabellahevents",
+      linkedin: "https://linkedin.com/company/helabellah-events",
+    },
     webhookUrl: "",
-    // Replace with live Google Calendar Appointment Schedule URL
-    calendarBookingUrl: "",
   },
 
   navLinks: [
@@ -70,14 +85,12 @@ export const siteConfig = {
   ],
 
   hero: {
-    eyebrow: "ABUJA'S PREMIER EVENT ARCHITECTURE & MANAGEMENT",
-    headline: "Curating Unforgettable Moments with Flawless Precision.",
+    eyebrow: "ABUJA · PROTOCOL-GRADE EVENT ARCHITECTURE",
+    headline: "Quietly Extraordinary Events, Engineered in Abuja.",
     subheadline:
-      "From luxury weddings to high-profile corporate summits in Abuja and beyond—Helabellah Events brings your vision to life from concept to curtain call.",
-    primaryCta: "Launch AI Event Estimator",
-    secondaryCta: "Explore Past Events",
-    backgroundImage:
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=80",
+      "From royal weddings to diplomatic summits, Helabellah Events pairs warm Nigerian hospitality with architectural precision.",
+    primaryCta: "Plan Your Event",
+    secondaryCta: "View Our Work",
   },
 
   trustMetrics: [
@@ -87,12 +100,20 @@ export const siteConfig = {
     { value: "10k+", label: "Guests Hosted" },
   ],
 
+  partnerVenues: [
+    "[PARTNER VENUE 01 — e.g. Transcorp Hilton Abuja]",
+    "[PARTNER VENUE 02 — e.g. Abuja Continental]",
+    "[PARTNER VENUE 03 — e.g. Fraser Suites Abuja]",
+    "[PARTNER VENUE 04 — e.g. Maitama Private Estate]",
+  ],
+
   coreServices: [
     {
       id: "weddings",
       number: "01",
       title: "Full-Service Wedding Planning",
       category: "Weddings" as EventCategory,
+      bentoSpan: "wide" as const,
       shortDescription:
         "Venue sourcing, vendor curation, traditional & white wedding coordination crafted with cultural grace and modern luxury.",
       deliverables: [
@@ -101,14 +122,13 @@ export const siteConfig = {
         "Vendor Contract & Budget Management",
         "Bridal Concierge & Guest Hospitality",
       ],
-      image:
-        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
     },
     {
       id: "corporate",
       number: "02",
       title: "Corporate & Government Events",
       category: "Corporate" as EventCategory,
+      bentoSpan: "standard" as const,
       shortDescription:
         "Conferences, AGMs, product launches, diplomatic dinners, and protocol management executed to international standards.",
       deliverables: [
@@ -117,14 +137,13 @@ export const siteConfig = {
         "Delegate Registration & Accreditation",
         "Executive Hospitality & Branding",
       ],
-      image:
-        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
     },
     {
       id: "social",
       number: "03",
       title: "Social & Milestone Celebrations",
       category: "Social" as EventCategory,
+      bentoSpan: "standard" as const,
       shortDescription:
         "Luxury birthdays, anniversaries, bridal showers, and private dinners designed around unforgettable guest experiences.",
       deliverables: [
@@ -133,14 +152,13 @@ export const siteConfig = {
         "Custom Invitations & RSVP Concierge",
         "Intimate & Grand Banquet Production",
       ],
-      image:
-        "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
     },
     {
       id: "production",
       number: "04",
       title: "Event Production & Day-Of Coordination",
       category: "Production" as EventCategory,
+      bentoSpan: "wide" as const,
       shortDescription:
         "Stage design, ambient lighting, sound engineering, and run-of-show execution for hosts who demand zero friction.",
       deliverables: [
@@ -149,8 +167,6 @@ export const siteConfig = {
         "Minute-by-Minute Run-of-Show Cueing",
         "Onsite Crisis & Logistics Command",
       ],
-      image:
-        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
     },
   ] satisfies ServiceItem[],
 
@@ -200,6 +216,58 @@ export const siteConfig = {
     },
   ] satisfies ServiceTier[],
 
+  serviceComparison: [
+    {
+      feature: "Master Run-of-Show & Cueing",
+      coordination: "Included",
+      partial: "Included",
+      full: "Included",
+    },
+    {
+      feature: "Vendor Sourcing & Contracting",
+      coordination: "Handover only",
+      partial: "Up to 5 vendors",
+      full: "Unlimited",
+    },
+    {
+      feature: "3D Spatial & Floral Direction",
+      coordination: "—",
+      partial: "Moodboard",
+      full: "Full 3D + Fabrication",
+    },
+    {
+      feature: "Guest RSVP & Protocol Desk",
+      coordination: "—",
+      partial: "Optional Add-On",
+      full: "Included",
+    },
+    {
+      feature: "Onsite Command Team",
+      coordination: "3 Specialists",
+      partial: "4 Specialists",
+      full: "6+ Specialists",
+    },
+  ],
+
+  serviceFaqs: [
+    {
+      q: "What deposit is required to secure our event date?",
+      a: "A 50% retainer secures your date on our production calendar, with the balance structured across planning milestones prior to show day.",
+    },
+    {
+      q: "How far in advance should we book Helabellah Events?",
+      a: "For full-service weddings and summits, we recommend 4–9 months lead time. Day-of coordination can be booked 4–8 weeks prior, subject to availability.",
+    },
+    {
+      q: "Do you produce destination events outside Abuja FCT?",
+      a: "Yes. While our studio is headquartered in Abuja, we regularly produce events in Lagos, Kano, Port Harcourt, and international destinations.",
+    },
+    {
+      q: "What is your cancellation or rescheduling policy?",
+      a: "Date postponements communicated at least 60 days prior are accommodated based on calendar availability. Retainers cover pre-production hours already committed.",
+    },
+  ],
+
   addOnCapabilities: [
     {
       title: "Guest RSVP & Concierge Management",
@@ -226,13 +294,14 @@ export const siteConfig = {
   portfolio: [
     {
       id: "maitama-royal-wedding",
+      slug: "maitama-royal-wedding",
       title: "The Maitama Royal Union",
       category: "Weddings",
       location: "Maitama, Abuja FCT",
+      venue: "[VENUE NAME — Maitama]",
       guestCount: 650,
-      date: "October 2025",
-      image:
-        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+      date: "[EVENT DATE]",
+      featuredOnHome: true,
       brief:
         "A two-day traditional and white wedding celebration featuring suspended floral chandeliers, custom gold-accented stage architecture, and seamless 650-guest banquet service.",
       deliverables: [
@@ -240,90 +309,98 @@ export const siteConfig = {
         "Custom Floral & Stage Design",
         "VIP Protocol & Security",
       ],
+      testimonial: {
+        quote:
+          "[CLIENT TESTIMONIAL — Replace with verified quote from this couple.]",
+        author: "[CLIENT NAME]",
+      },
+      gallerySlots: [
+        "[REAL PHOTO 01 — Ceremony]",
+        "[REAL PHOTO 02 — Reception]",
+        "[REAL PHOTO 03 — Table Styling]",
+      ],
     },
     {
       id: "ecowas-energy-summit",
+      slug: "ecowas-energy-summit",
       title: "West Africa Energy & Infrastructure Summit",
       category: "Corporate",
-      location: "Transcorp Hilton, Abuja",
+      location: "Central Business District, Abuja",
+      venue: "[VENUE NAME — CBD Abuja]",
       guestCount: 420,
-      date: "September 2025",
-      image:
-        "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80",
+      date: "[EVENT DATE]",
+      featuredOnHome: true,
       brief:
-        "High-security diplomatic and corporate summit with simultaneous translation booths, 18m curved LED stage, and executive gala dinner.",
+        "High-security diplomatic and corporate summit with simultaneous translation booths, curved LED stage, and executive gala dinner.",
       deliverables: [
         "Diplomatic Protocol",
         "LED Stage & AV Production",
         "Delegate Accreditation",
       ],
+      testimonial: {
+        quote:
+          "[CLIENT TESTIMONIAL — Replace with verified quote from the organizing committee.]",
+        author: "[CLIENT NAME]",
+      },
+      gallerySlots: [
+        "[REAL PHOTO 01 — Keynote Stage]",
+        "[REAL PHOTO 02 — Delegate Hall]",
+        "[REAL PHOTO 03 — Executive Gala]",
+      ],
     },
     {
       id: "asokoro-50th-gala",
+      slug: "asokoro-50th-gala",
       title: "Golden Jubilee Soirée",
       category: "Social",
       location: "Asokoro, Abuja FCT",
+      venue: "[VENUE NAME — Asokoro]",
       guestCount: 220,
-      date: "August 2025",
-      image:
-        "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+      date: "[EVENT DATE]",
+      featuredOnHome: true,
       brief:
-        "An intimate black-tie 50th birthday dinner in a private Asokoro residence transformed with glasshouse tenting, ambient candlelight, and a 12-piece live orchestra.",
+        "An intimate black-tie 50th birthday dinner in a private Asokoro residence transformed with glasshouse tenting, ambient candlelight, and a live orchestra.",
       deliverables: [
         "Glasshouse Tenting",
         "Fine Dining & Mixology",
         "Live Orchestra Production",
       ],
+      testimonial: {
+        quote:
+          "[CLIENT TESTIMONIAL — Replace with verified quote from the celebrant.]",
+        author: "[CLIENT NAME]",
+      },
+      gallerySlots: [
+        "[REAL PHOTO 01 — Glasshouse]",
+        "[REAL PHOTO 02 — Tablescape]",
+        "[REAL PHOTO 03 — Orchestra]",
+      ],
     },
     {
       id: "fintech-launch-abuja",
-      title: "PayVantage Pan-African Launch",
+      slug: "fintech-launch-abuja",
+      title: "Pan-African Product Launch",
       category: "Production",
       location: "Central Business District, Abuja",
+      venue: "[VENUE NAME — Abuja]",
       guestCount: 350,
-      date: "July 2025",
-      image:
-        "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80",
+      date: "[EVENT DATE]",
       brief:
-        "Immersive product reveal with synchronized time-coded lighting, holographic brand tunnel, and media press lounge.",
+        "Immersive product reveal with synchronized time-coded lighting, brand tunnel, and media press lounge.",
       deliverables: [
         "3D Stage & Lighting Rig",
         "Time-Coded Show Calling",
         "Press & Media Lounge",
       ],
-    },
-    {
-      id: "wuse-garden-nikkah",
-      title: "Al-Mansur Garden Nikkah",
-      category: "Weddings",
-      location: "Wuse II, Abuja FCT",
-      guestCount: 400,
-      date: "May 2025",
-      image:
-        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80",
-      brief:
-        "Serene alabaster-and-amber outdoor Nikkah ceremony transitioning into an opulent evening reception.",
-      deliverables: [
-        "Spatial Styling",
-        "Catering & Hospitality",
-        "Day-Of Command",
-      ],
-    },
-    {
-      id: "diplomatic-awards-night",
-      title: "Abuja Diplomatic & Philanthropy Gala",
-      category: "Corporate",
-      location: "Katampe Extension, Abuja FCT",
-      guestCount: 500,
-      date: "March 2025",
-      image:
-        "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
-      brief:
-        "Annual black-tie awards ceremony honoring regional leaders, complete with red-carpet media wall and precision-timed stage transitions.",
-      deliverables: [
-        "Red Carpet & Media",
-        "Award Show Cueing",
-        "VIP Table Service",
+      testimonial: {
+        quote:
+          "[CLIENT TESTIMONIAL — Replace with verified quote from brand lead.]",
+        author: "[CLIENT NAME]",
+      },
+      gallerySlots: [
+        "[REAL PHOTO 01 — Stage Reveal]",
+        "[REAL PHOTO 02 — Lighting Rig]",
+        "[REAL PHOTO 03 — Press Lounge]",
       ],
     },
   ] satisfies PortfolioItem[],
@@ -360,27 +437,57 @@ export const siteConfig = {
       id: "t1",
       quote:
         "Helabellah Events turned our 600-guest Abuja wedding into a calm, breathtaking experience. Every transition was effortless, and our families were treated like royalty.",
-      clientName: "Amina & Ibrahim K.",
+      clientName: "[CLIENT NAME — Wedding]",
       eventType: "Full-Service Wedding · Maitama",
+      avatarLabel: "AK",
       rating: 5,
     },
     {
       id: "t2",
       quote:
         "Their protocol and AV precision for our 400-delegate summit was unmatched. Zero delays, crisp stage production, and complete peace of mind for our executive board.",
-      clientName: "Dr. Chidi Okafor",
+      clientName: "[CLIENT NAME — Corporate]",
       eventType: "Corporate Summit · Central Business District",
+      avatarLabel: "CO",
       rating: 5,
     },
     {
       id: "t3",
       quote:
-        "From the glasshouse tenting to the live orchestra cues, my 50th birthday felt like an editorial magazine come to life. Worth every naira.",
-      clientName: "Chief (Mrs.) Folake Adeyemi",
+        "From the glasshouse tenting to the live orchestra cues, my 50th birthday felt like an editorial magazine come to life.",
+      clientName: "[CLIENT NAME — Social]",
       eventType: "Milestone Celebration · Asokoro",
+      avatarLabel: "FA",
       rating: 5,
     },
   ] satisfies TestimonialItem[],
+
+  about: {
+    founderName: "[FOUNDER NAME]",
+    founderTitle: "Founder & Principal Producer",
+    team: [
+      {
+        name: "[TEAM MEMBER 01]",
+        role: "Lead Event Architect",
+        bio: "Specializes in multi-day luxury weddings and spatial design.",
+      },
+      {
+        name: "[TEAM MEMBER 02]",
+        role: "Head of Protocol & Corporate",
+        bio: "Oversees diplomatic, government, and executive summit logistics.",
+      },
+      {
+        name: "[TEAM MEMBER 03]",
+        role: "Technical & Stage Director",
+        bio: "Leads 3D stage fabrication, acoustics, and show-calling.",
+      },
+    ],
+    pressAndAwards: [
+      "[PRESS / AWARD SLOT 01]",
+      "[PRESS / AWARD SLOT 02]",
+      "[PRESS / AWARD SLOT 03]",
+    ],
+  },
 
   estimatorConfig: {
     ngnPerUsd: 1600,

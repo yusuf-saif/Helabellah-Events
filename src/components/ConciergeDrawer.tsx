@@ -335,15 +335,18 @@ export function ConciergeDrawer() {
 
         {step === 2 && (
           <div className="space-y-6">
-            <div className="rounded-xl bg-foreground p-6 text-white border border-amber-500/30">
-              <p className="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">
-                Estimated Production Investment
+            <div className="rounded-xl bg-foreground p-6 text-white border border-gold/40">
+              <p className="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">
+                Indicative Production Range
               </p>
               <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums">
                 {formatNGN(estimate.lowNGN)} – {formatNGN(estimate.highNGN)}
               </p>
               <p className="font-mono text-sm text-zinc-400 tabular-nums mt-1">
                 Approx. {formatUSD(estimate.lowUSD)} – {formatUSD(estimate.highUSD)} USD
+              </p>
+              <p className="text-[11px] text-zinc-400 italic mt-2">
+                Indicative estimate only; final quote after your discovery call.
               </p>
               <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-xs text-zinc-300">
                 <div className="flex items-center gap-1.5">
@@ -500,7 +503,7 @@ export function ConciergeDrawer() {
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="inline-flex items-center gap-2 rounded-full gold-gradient px-6 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors cursor-pointer"
           >
             Generate Estimate
             <ArrowRight className="h-4 w-4" />
@@ -511,7 +514,7 @@ export function ConciergeDrawer() {
           <button
             type="button"
             onClick={() => setStep(3)}
-            className="inline-flex items-center gap-2 rounded-full gold-gradient px-6 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors cursor-pointer"
           >
             Save &amp; Send Brief
             <ArrowRight className="h-4 w-4" />
@@ -523,7 +526,7 @@ export function ConciergeDrawer() {
             type="submit"
             form="concierge-lead-form"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-full gold-gradient px-6 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:opacity-95 transition-opacity disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-2.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors disabled:opacity-60 cursor-pointer"
           >
             {submitting ? "Submitting..." : "Lock In Estimate"}
             <ArrowRight className="h-4 w-4" />
