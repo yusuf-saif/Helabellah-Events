@@ -223,7 +223,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center rounded-2xl bg-background p-6 border border-border-subtle">
-              <div className="md:col-span-7 space-y-2">
+              <div className="md:col-span-5 space-y-2">
                 <h3 className="font-serif text-2xl font-bold text-foreground">
                   {activeVibe.name}
                 </h3>
@@ -234,22 +234,29 @@ export default function HomePage() {
                   </span>{" "}
                   {activeVibe.signatureTouch}
                 </p>
-              </div>
-              <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col lg:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 pt-3">
                   {activeVibe.swatches.map((hex) => (
                     <span
                       key={hex}
                       title={hex}
-                      className="h-9 w-9 rounded-full border border-black/10 shadow-xs transition-transform hover:scale-110"
+                      className="h-8 w-8 rounded-full border border-black/10 shadow-xs transition-transform hover:scale-110"
                       style={{ backgroundColor: hex }}
                     />
                   ))}
                 </div>
+              </div>
+              <div className="md:col-span-4 flex justify-center">
+                <img
+                  src="/images/celebration-3d.jpg"
+                  alt="3D Stylized Celebration Illustration"
+                  className="h-44 w-44 sm:h-52 sm:w-52 rounded-2xl object-cover shadow-lg border border-amber-400/30 animate-float-slow"
+                />
+              </div>
+              <div className="md:col-span-3 flex justify-start md:justify-end">
                 <button
                   type="button"
                   onClick={() => openConcierge(activeVibe.eventType)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full gold-gradient px-6 py-3 text-xs font-semibold text-foreground shadow-md hover:scale-105 transition-transform cursor-pointer"
                 >
                   Estimate This Vibe
                   <ArrowRight className="h-3.5 w-3.5" />
