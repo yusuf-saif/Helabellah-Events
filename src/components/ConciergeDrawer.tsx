@@ -220,6 +220,18 @@ export function ConciergeDrawer() {
       <div className="flex-1 overflow-y-auto p-6">
         {step === 1 && (
           <div className="space-y-6">
+            <div className="flex items-center gap-4 rounded-xl border border-amber-500/30 bg-amber-50/50 p-3.5">
+              <img
+                src="/images/concierge-mascot.jpg"
+                alt="Helabellah AI Event Concierge"
+                className="h-14 w-14 rounded-full object-cover border-2 border-gold shadow-sm shrink-0"
+              />
+              <p className="text-xs text-foreground leading-relaxed">
+                <strong>Hi! I&apos;m your Helabellah Concierge.</strong> Tell me
+                about your event below for an instant Abuja-calibrated budget
+                &amp; vendor brief.
+              </p>
+            </div>
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">
                 Event Type
