@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  Cormorant_Garamond,
+  Playfair_Display,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from "next/font/google";
@@ -12,10 +12,11 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { ConciergeDrawer } from "@/components/ConciergeDrawer";
 
-const cormorant = Cormorant_Garamond({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-cormorant",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -75,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${playfair.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script

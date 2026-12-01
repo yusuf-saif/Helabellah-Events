@@ -21,7 +21,7 @@
   --color-muted: var(--muted);
   --color-border-subtle: var(--border-subtle);
 
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }

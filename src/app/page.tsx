@@ -125,7 +125,11 @@ export default function HomePage() {
             className="animate-fade-up font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]"
             style={{ animationDelay: "120ms" }}
           >
-            {siteConfig.hero.headline}
+            Curating{" "}
+            <span className="italic font-semibold gold-gradient-text">
+              Unforgettable Moments
+            </span>{" "}
+            with Flawless Precision.
           </h1>
           <p
             className="animate-fade-up mx-auto max-w-2xl text-base sm:text-lg text-zinc-200 leading-relaxed"
@@ -281,29 +285,45 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {siteConfig.coreServices.map((service, idx) => (
             <Reveal key={service.id} delayMs={idx * 80}>
-              <article className="group h-full rounded-2xl border border-border-subtle bg-surface p-7 sm:p-8 flex flex-col justify-between hover:border-gold hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-                <div className="space-y-4">
-                  <span className="font-mono text-xs font-semibold text-gold-hover">
+              <article className="group h-full rounded-2xl border border-border-subtle bg-surface overflow-hidden flex flex-col justify-between hover:border-gold hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                <div className="relative h-52 w-full overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(20,20,22,0.7) 0%, rgba(20,20,22,0.1) 60%)",
+                    }}
+                  />
+                  <span className="absolute top-4 left-4 rounded-full bg-black/60 backdrop-blur-xs border border-amber-400/40 px-3 py-1 font-mono text-xs font-semibold text-amber-300">
                     {service.number}
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-foreground">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {service.shortDescription}
-                  </p>
                 </div>
-                <div className="mt-6 pt-5 border-t border-border-subtle flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openConcierge(mapCategoryToEstimator(service.category))
-                    }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground group-hover:text-gold-hover transition-colors cursor-pointer"
-                  >
-                    Inquire About This
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <h3 className="font-serif text-2xl font-bold text-foreground">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-muted leading-relaxed">
+                      {service.shortDescription}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-5 border-t border-border-subtle flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openConcierge(mapCategoryToEstimator(service.category))
+                      }
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground group-hover:text-gold-hover transition-colors cursor-pointer"
+                    >
+                      Inquire About This
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -390,32 +410,36 @@ export default function HomePage() {
       </section>
 
       {/* 5. The Helabellah 4-Step Execution Framework */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-        <Reveal>
-          <div className="max-w-2xl space-y-3 mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-hover">
-              How We Work
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
-              The 4-Step Execution Framework
-            </h2>
-          </div>
-        </Reveal>
+      <section className="bg-foreground text-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="max-w-2xl space-y-3 mb-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+                How We Work
+              </p>
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+                The 4-Step Execution Framework
+              </h2>
+            </div>
+          </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {siteConfig.executionFramework.map((item, idx) => (
-            <Reveal key={item.step} delayMs={idx * 90}>
-              <div className="h-full rounded-2xl border border-border-subtle bg-surface p-6 space-y-3 hover:border-gold hover:-translate-y-1 transition-all duration-300">
-                <span className="font-mono text-2xl font-bold gold-gradient-text">
-                  {item.step}
-                </span>
-                <h3 className="font-serif text-xl font-bold">{item.title}</h3>
-                <p className="text-sm text-muted leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {siteConfig.executionFramework.map((item, idx) => (
+              <Reveal key={item.step} delayMs={idx * 90}>
+                <div className="h-full rounded-2xl border border-zinc-800 bg-surface-dark p-6 space-y-3 hover:border-amber-500/60 hover:-translate-y-1 transition-all duration-300">
+                  <span className="font-mono text-2xl font-bold gold-gradient-text">
+                    {item.step}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
