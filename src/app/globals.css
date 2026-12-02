@@ -12,25 +12,10 @@
   --border-subtle: rgba(53, 32, 47, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-plum: var(--plum);
-  --color-mauve: var(--mauve);
-  --color-mauve-light: var(--mauve-light);
-  --color-lavender: var(--lavender);
-  --color-gold: var(--gold);
-  --color-surface: var(--surface);
-  --color-border-subtle: var(--border-subtle);
-
-  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-}
-
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.75;
   overflow-x: hidden;
@@ -38,6 +23,83 @@ body {
 
 body:has(dialog:modal) {
   overflow: hidden;
+}
+
+/* Explicit Theme Utilities */
+.font-sans {
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+}
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+.bg-background {
+  background-color: var(--background);
+}
+.bg-surface {
+  background-color: var(--surface);
+}
+.bg-plum {
+  background-color: var(--plum);
+}
+.bg-lavender {
+  background-color: var(--lavender);
+}
+.bg-mauve {
+  background-color: var(--mauve);
+}
+.bg-mauve-light {
+  background-color: var(--mauve-light);
+}
+.text-foreground {
+  color: var(--foreground);
+}
+.text-plum {
+  color: var(--plum);
+}
+.text-mauve {
+  color: var(--mauve);
+}
+.text-mauve-light {
+  color: var(--mauve-light);
+}
+.text-gold {
+  color: var(--gold);
+}
+.fill-plum {
+  fill: var(--plum);
+}
+.border-border-subtle {
+  border-color: var(--border-subtle);
+}
+.border-plum {
+  border-color: var(--plum);
+}
+.border-mauve {
+  border-color: var(--mauve);
+}
+.divide-border-subtle > :not(:last-child) {
+  border-color: var(--border-subtle);
+}
+.hover\:bg-plum:hover {
+  background-color: var(--plum);
+}
+.hover\:bg-mauve:hover {
+  background-color: var(--mauve);
+}
+.hover\:text-plum:hover {
+  color: var(--plum);
+}
+.hover\:text-mauve:hover {
+  color: var(--mauve);
+}
+.hover\:text-mauve-light:hover {
+  color: var(--mauve-light);
+}
+.hover\:border-mauve:hover {
+  border-color: var(--mauve);
+}
+.hover\:border-mauve-light:hover {
+  border-color: var(--mauve-light);
 }
 
 .tabular-nums {
