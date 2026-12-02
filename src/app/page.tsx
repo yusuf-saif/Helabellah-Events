@@ -408,7 +408,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Team — Arch-Top Portraits */}
+      {/* 7. Team — Arch-Top Portraits (commented out per request)
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-[72px] lg:py-[120px] space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
@@ -450,6 +450,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      */}
 
       {/* 8. Testimonials Carousel */}
       <section className="bg-white border-y border-border-subtle py-[72px] lg:py-[120px]">
