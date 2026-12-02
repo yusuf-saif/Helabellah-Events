@@ -70,7 +70,7 @@ export default function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#35202F] via-[#35202F]/65 to-[#35202F]/40"
+            className="absolute inset-0 bg-gradient-to-t from-[#241420]/95 via-[#35202F]/75 to-[#35202F]/55"
           />
         </div>
 

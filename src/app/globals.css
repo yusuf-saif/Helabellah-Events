@@ -57,7 +57,7 @@ body:has(dialog:modal) {
   color: var(--plum);
 }
 .text-mauve {
-  color: var(--mauve);
+  color: #6d457e;
 }
 .text-mauve-light {
   color: var(--mauve-light);
@@ -120,9 +120,9 @@ body:has(dialog:modal) {
   font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.3em;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
-  color: #7c528f;
+  color: #6d457e;
 }
 
 .eyebrow-plum-light {
