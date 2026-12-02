@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -58,11 +59,15 @@ export default function HomePage() {
       <section className="relative min-h-[88vh] flex flex-col justify-between bg-plum text-white overflow-hidden">
         {/* Background Slide + Plum-Tinted Gradient Overlay */}
         <div className="absolute inset-0">
-          <div className="h-full w-full bg-gradient-to-br from-[#35202F] via-[#4a2e42] to-[#261622] animate-ken-burns flex items-center justify-center">
-            <span className="text-xs uppercase tracking-[0.3em] text-white/25">
-              {activeSlide.label}
-            </span>
-          </div>
+          <Image
+            key={activeSlide.id}
+            src={activeSlide.image}
+            alt={activeSlide.label}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover animate-ken-burns"
+          />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#35202F] via-[#35202F]/65 to-[#35202F]/40"
@@ -426,8 +431,14 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {siteConfig.about.team.map((member) => (
             <div key={member.name} className="space-y-4 text-center">
-              <div className="mx-auto w-full max-w-xs aspect-[3/4] rounded-t-full rounded-b-2xl bg-lavender border border-border-subtle flex items-center justify-center p-6 text-xs text-foreground/60">
-                [REAL PHOTO — {member.name}]
+              <div className="relative mx-auto w-full max-w-xs aspect-[3/4] rounded-t-full rounded-b-2xl bg-lavender border border-border-subtle overflow-hidden">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 320px"
+                  className="object-cover"
+                />
               </div>
               <div>
                 <h3 className="text-lg font-medium text-plum">{member.name}</h3>

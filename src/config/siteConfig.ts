@@ -93,22 +93,30 @@ export const siteConfig = {
     slides: [
       {
         id: "slide-1",
-        label: "[HERO PHOTO 01 — Grand Ballroom]",
+        label: "Grand Ballroom Wedding",
+        image:
+          "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=80",
         category: "Weddings",
       },
       {
         id: "slide-2",
-        label: "[HERO PHOTO 02 — Diplomatic Summit]",
+        label: "Diplomatic & Corporate Summit",
+        image:
+          "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&q=80",
         category: "Corporate",
       },
       {
         id: "slide-3",
-        label: "[HERO PHOTO 03 — Private Gala]",
+        label: "Private Candlelight Gala",
+        image:
+          "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1920&q=80",
         category: "Social",
       },
       {
         id: "slide-4",
-        label: "[HERO PHOTO 04 — Stage & Lighting]",
+        label: "Stage & Ambient Lighting",
+        image:
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=80",
         category: "Production",
       },
     ],
@@ -390,9 +398,9 @@ export const siteConfig = {
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
-        "[REAL PHOTO 01 — Ceremony]",
-        "[REAL PHOTO 02 — Reception]",
-        "[REAL PHOTO 03 — Table Styling]",
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80",
       ],
     },
     {
@@ -417,9 +425,9 @@ export const siteConfig = {
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
-        "[REAL PHOTO 01 — Keynote Stage]",
-        "[REAL PHOTO 02 — Delegate Hall]",
-        "[REAL PHOTO 03 — Executive Gala]",
+        "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
       ],
     },
     {
@@ -444,9 +452,9 @@ export const siteConfig = {
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
-        "[REAL PHOTO 01 — Glasshouse]",
-        "[REAL PHOTO 02 — Tablescape]",
-        "[REAL PHOTO 03 — Orchestra]",
+        "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
       ],
     },
     {
@@ -470,9 +478,9 @@ export const siteConfig = {
         author: "[CLIENT NAME]",
       },
       gallerySlots: [
-        "[REAL PHOTO 01 — Stage Reveal]",
-        "[REAL PHOTO 02 — Lighting Rig]",
-        "[REAL PHOTO 03 — Press Lounge]",
+        "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80",
       ],
     },
   ] satisfies PortfolioItem[],
@@ -537,20 +545,28 @@ export const siteConfig = {
   about: {
     founderName: "[NAME — Founder]",
     founderTitle: "[ROLE — Principal Producer]",
+    founderImage:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
     team: [
       {
         name: "[NAME — Specialist 01]",
         role: "[ROLE — Lead Event Architect]",
+        image:
+          "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
         bio: "Specializes in multi-day luxury weddings and spatial design.",
       },
       {
         name: "[NAME — Specialist 02]",
         role: "[ROLE — Head of Protocol & Corporate]",
+        image:
+          "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80",
         bio: "Oversees diplomatic, government, and executive summit logistics.",
       },
       {
         name: "[NAME — Specialist 03]",
         role: "[ROLE — Technical & Stage Director]",
+        image:
+          "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=800&q=80",
         bio: "Leads 3D stage fabrication, acoustics, and show-calling.",
       },
     ],

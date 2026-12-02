@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Users, Calendar, CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
@@ -79,12 +80,18 @@ export default async function CaseStudyPage({
       <div className="space-y-4">
         <h2 className="font-serif text-2xl font-bold">Event Gallery</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {item.gallerySlots.map((slot) => (
+          {item.gallerySlots.map((slot, idx) => (
             <div
               key={slot}
-              className="h-56 rounded-xl border border-dashed border-border-subtle bg-surface-muted flex items-center justify-center p-4 text-center text-xs font-mono text-muted"
+              className="relative h-56 rounded-xl border border-border-subtle bg-surface-muted overflow-hidden"
             >
-              {slot}
+              <Image
+                src={slot}
+                alt={`${item.title} gallery ${idx + 1}`}
+                fill
+                sizes="(max-width: 640px) 100vw, 33vw"
+                className="object-cover"
+              />
             </div>
           ))}
         </div>

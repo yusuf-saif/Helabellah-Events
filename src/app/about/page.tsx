@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, ShieldCheck, Sparkles, Clock } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -41,10 +42,16 @@ export default function AboutPage() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="h-[420px] rounded-xl border border-dashed border-border-subtle bg-surface-muted flex flex-col items-center justify-center p-6 text-center space-y-2">
-            <span className="text-xs font-mono text-muted">
-              [REAL PHOTO — Founder Portrait]
-            </span>
+          <div className="relative h-[420px] rounded-t-full rounded-b-2xl border border-border-subtle bg-lavender overflow-hidden">
+            <Image
+              src={siteConfig.about.founderImage}
+              alt={siteConfig.about.founderName}
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="text-center pt-4">
             <p className="font-serif text-lg font-bold text-foreground">
               {siteConfig.about.founderName}
             </p>
@@ -92,8 +99,14 @@ export default function AboutPage() {
               key={member.name}
               className="rounded-xl border border-border-subtle bg-surface overflow-hidden"
             >
-              <div className="h-56 bg-surface-muted border-b border-border-subtle flex items-center justify-center p-4 text-xs font-mono text-muted">
-                [REAL PHOTO — {member.name}]
+              <div className="relative h-56 bg-lavender border-b border-border-subtle overflow-hidden">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
               </div>
               <div className="p-6 space-y-1.5">
                 <h3 className="font-serif text-xl font-bold">{member.name}</h3>

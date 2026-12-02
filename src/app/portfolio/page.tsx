@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, Users, ArrowRight } from "lucide-react";
 import { siteConfig, EventCategory } from "@/config/siteConfig";
 
@@ -67,10 +68,14 @@ export default function PortfolioPage() {
             href={`/portfolio/${item.slug}`}
             className="group rounded-xl border border-border-subtle bg-surface overflow-hidden hover:border-gold transition-colors flex flex-col"
           >
-            <div className="h-64 bg-surface-muted border-b border-border-subtle flex items-center justify-center p-6 text-center">
-              <span className="text-xs font-mono text-muted">
-                {item.gallerySlots[0]}
-              </span>
+            <div className="relative h-64 bg-surface-muted border-b border-border-subtle overflow-hidden">
+              <Image
+                src={item.gallerySlots[0]}
+                alt={item.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
             </div>
             <div className="p-7 space-y-3 flex-1 flex flex-col justify-between">
               <div className="space-y-2">
