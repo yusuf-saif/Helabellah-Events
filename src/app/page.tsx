@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,6 +19,8 @@ import { siteConfig, EventCategory } from "@/config/siteConfig";
 import { useConcierge, EstimatorEventType } from "@/components/ConciergeContext";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
+import { Hero3D } from "@/components/Hero3D";
+import { EventJourney3D } from "@/components/EventJourney3D";
 import { trackEvent } from "@/lib/analytics";
 
 function mapCategoryToEstimator(cat: EventCategory): EstimatorEventType {
@@ -37,17 +38,8 @@ function mapCategoryToEstimator(cat: EventCategory): EstimatorEventType {
 
 export default function HomePage() {
   const { openConcierge } = useConcierge();
-  const [slideIndex, setSlideIndex] = useState(0);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSlideIndex((i) => (i + 1) % siteConfig.hero.slides.length);
-    }, 6500);
-    return () => clearInterval(timer);
-  }, []);
-
-  const activeSlide = siteConfig.hero.slides[slideIndex];
   const activeTestimonial = siteConfig.testimonials[testimonialIndex];
   const whatsappUrl = `https://wa.me/${siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(
     siteConfig.brand.whatsappDefaultMessage
@@ -55,130 +47,14 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Full-Width 4-Slide Hero */}
-      <section className="relative min-h-[88vh] flex flex-col justify-between bg-plum text-white overflow-hidden">
-        {/* Background Slide + Plum-Tinted Gradient Overlay */}
-        <div className="absolute inset-0">
-          <Image
-            key={activeSlide.id}
-            src={activeSlide.image}
-            alt={activeSlide.label}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover animate-ken-burns"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#241420]/95 via-[#35202F]/75 to-[#35202F]/55"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-20 pb-10 flex-1 flex flex-col justify-center">
-          <div className="max-w-5xl space-y-6">
-            <p className="eyebrow-plum-light">{siteConfig.hero.eyebrow}</p>
-            <h1
-              className="font-extralight uppercase tracking-[0.09em] leading-[1.06] text-white"
-              style={{ fontSize: "clamp(2.5rem, 6.2vw, 5.75rem)" }}
-            >
-              {siteConfig.hero.headlineLead}{" "}
-              <span className="font-semibold text-mauve-light">
-                {siteConfig.hero.headlineEmphasis}
-              </span>
-            </h1>
-            <p className="max-w-xl text-base sm:text-[17px] text-zinc-200 leading-[1.75]">
-              {siteConfig.hero.subheadline}
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => openConcierge()}
-                className="group h-12 inline-flex items-center gap-2.5 rounded-full mauve-pill-gradient px-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-plum hover:opacity-95 transition-opacity cursor-pointer"
-              >
-                <span>{siteConfig.hero.primaryCta}</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </button>
-              <Link
-                href="/portfolio"
-                className="h-12 inline-flex items-center gap-2 rounded-full border border-white/40 px-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-white hover:border-mauve-light hover:text-mauve-light transition-colors"
-              >
-                {siteConfig.hero.secondaryCta}
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Bar: Chips + Trust Stats (Left) & Slider Controls (Right) */}
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-4">
-            <div className="flex flex-wrap gap-2">
-              {siteConfig.hero.chips.map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => openConcierge(mapCategoryToEstimator(chip))}
-                  className="rounded-full border border-white/25 bg-white/10 backdrop-blur-xs px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white hover:bg-mauve hover:text-plum transition-colors cursor-pointer"
-                >
-                  {chip}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-8 text-xs">
-              {siteConfig.trustMetrics.map((m) => (
-                <div key={m.label} className="flex items-baseline gap-2">
-                  <span className="font-semibold text-lg text-mauve-light tabular-nums">
-                    {m.value}
-                  </span>
-                  <span className="text-zinc-300 uppercase tracking-[0.14em] text-[10px]">
-                    {m.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 mr-2">
-              {siteConfig.hero.slides.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  aria-label={`Go to slide ${idx + 1}`}
-                  onClick={() => setSlideIndex(idx)}
-                  className={`h-1 rounded-full transition-all cursor-pointer ${
-                    slideIndex === idx ? "w-8 bg-mauve-light" : "w-3 bg-white/35"
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() =>
-                setSlideIndex((i) =>
-                  i === 0 ? siteConfig.hero.slides.length - 1 : i - 1
-                )
-              }
-              className="h-10 w-10 rounded-full border border-white/30 flex items-center justify-center hover:border-mauve-light cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() =>
-                setSlideIndex((i) => (i + 1) % siteConfig.hero.slides.length)
-              }
-              className="h-10 w-10 rounded-full border border-white/30 flex items-center justify-center hover:border-mauve-light cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* 1. Immersive 3D scroll-through hero */}
+      <Hero3D onPlan={() => openConcierge()} />
 
       {/* 2. Mauve Ticker */}
       <Marquee />
+
+      {/* 2b. 3D timeline carousel */}
+      <EventJourney3D />
 
       {/* 3. Welcome Section with Rotating Circular Badge */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-[72px] lg:py-[120px]">
