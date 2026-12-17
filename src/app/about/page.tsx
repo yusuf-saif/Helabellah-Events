@@ -34,7 +34,7 @@ export default function AboutPage() {
           <div className="pt-2">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-foreground px-7 py-3.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors"
+              className="inline-flex items-center justify-center rounded-lg bg-plum px-7 py-3.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors"
             >
               Schedule a Studio Consultation
             </Link>

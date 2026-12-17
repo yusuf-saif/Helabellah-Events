@@ -18,6 +18,8 @@ import {
 import { siteConfig, EventCategory } from "@/config/siteConfig";
 import { useConcierge, EstimatorEventType } from "@/components/ConciergeContext";
 import { Reveal } from "@/components/Reveal";
+import { Tilt3D } from "@/components/Tilt3D";
+import { ScrollDepth } from "@/components/ScrollDepth";
 import { Marquee } from "@/components/Marquee";
 import { Hero3D } from "@/components/Hero3D";
 import { EventJourney3D } from "@/components/EventJourney3D";
@@ -57,6 +59,7 @@ export default function HomePage() {
       <EventJourney3D />
 
       {/* 3. Welcome Section with Rotating Circular Badge */}
+      <ScrollDepth>
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-[72px] lg:py-[120px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <Reveal className="lg:col-span-5 space-y-6">
@@ -120,8 +123,10 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      </ScrollDepth>
 
       {/* 4. Services — EVENTS, REFINED */}
+      <ScrollDepth>
       <section className="bg-white border-y border-border-subtle py-[72px] lg:py-[120px]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -162,7 +167,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {siteConfig.coreServices.map((service, idx) => (
               <Reveal key={service.id} delayMs={idx * 70}>
-                <article className="card-plum-surface p-7 h-full flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+<Tilt3D className="rounded-xl">                <article className="card-plum-surface p-7 h-full flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -205,7 +210,7 @@ export default function HomePage() {
                   >
                     Inquire <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
-                </article>
+                </article></Tilt3D>
               </Reveal>
             ))}
           </div>
@@ -221,8 +226,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollDepth>
 
       {/* 5. Why Choose Us */}
+      <ScrollDepth>
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-[72px] lg:py-[120px] space-y-12">
         <div className="space-y-3">
           <p className="eyebrow-plum">— WHY CHOOSE US</p>
@@ -238,6 +245,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {siteConfig.whyChooseUs.map((item, idx) => (
             <Reveal key={item.title} delayMs={idx * 80}>
+<Tilt3D className="rounded-xl">
               <div className="card-plum-surface p-7 h-full space-y-3">
                 <ShieldCheck className="h-5 w-5 text-mauve" />
                 <h3 className="text-base font-semibold uppercase tracking-[0.08em] text-plum">
@@ -246,13 +254,15 @@ export default function HomePage() {
                 <p className="text-sm text-foreground/80 leading-relaxed">
                   {item.description}
                 </p>
-              </div>
+              </div></Tilt3D>
             </Reveal>
           ))}
         </div>
       </section>
+      </ScrollDepth>
 
       {/* 6. Process — Deep Plum Band with Thin Gold Dividers */}
+      <ScrollDepth>
       <section className="bg-plum text-white py-[72px] lg:py-[120px]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-3">
@@ -283,6 +293,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollDepth>
 
       {/* 7. Team — Arch-Top Portraits (commented out per request)
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-[72px] lg:py-[120px] space-y-12">
@@ -329,6 +340,7 @@ export default function HomePage() {
       */}
 
       {/* 8. Testimonials Carousel */}
+      <ScrollDepth>
       <section className="bg-white border-y border-border-subtle py-[72px] lg:py-[120px]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <p className="eyebrow-plum">— CLIENT REFLECTIONS</p>
@@ -384,8 +396,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollDepth>
 
       {/* 9. Visit The Studio */}
+      <ScrollDepth>
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-[72px] lg:py-[120px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
@@ -443,6 +457,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollDepth>
     </>
   );
 }

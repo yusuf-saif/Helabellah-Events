@@ -139,7 +139,7 @@ export default function ContactPage() {
               onClick={() =>
                 trackEvent("whatsapp_clicked", { source: "contact_page" })
               }
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-plum px-5 py-3 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
               Chat Directly on WhatsApp
@@ -397,7 +397,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-7 py-3.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-plum px-7 py-3.5 text-sm font-semibold text-white hover:bg-gold hover:text-foreground transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 {submitting ? "Sending Inquiry..." : "Request Consultation"}

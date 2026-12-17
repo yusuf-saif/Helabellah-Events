@@ -51,7 +51,7 @@ export default function PortfolioPage() {
               onClick={() => setActiveCategory(cat)}
               className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? "bg-foreground text-white"
+                  ? "bg-plum text-white"
                   : "border border-border-subtle bg-surface text-muted hover:text-foreground"
               }`}
             >

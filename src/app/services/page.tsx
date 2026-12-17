@@ -42,7 +42,7 @@ export default function ServicesPage() {
             key={tier.id}
             className={`rounded-xl p-8 flex flex-col justify-between border ${
               tier.featured
-                ? "bg-foreground text-white border-gold shadow-xl"
+                ? "bg-plum text-white border-gold shadow-xl"
                 : "bg-surface text-foreground border-border-subtle"
             }`}
           >
@@ -86,7 +86,7 @@ export default function ServicesPage() {
               className={`mt-8 w-full rounded-lg px-6 py-3 text-sm font-semibold transition-colors cursor-pointer ${
                 tier.featured
                   ? "bg-gold text-foreground hover:bg-gold-light"
-                  : "bg-foreground text-white hover:bg-gold hover:text-foreground"
+                  : "bg-plum text-white hover:bg-gold hover:text-foreground"
               }`}
             >
               Estimate This Tier
@@ -108,7 +108,7 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-lg border border-foreground px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-foreground hover:bg-foreground hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-foreground px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-foreground hover:bg-plum hover:text-white transition-colors"
           >
             Request a Custom Quote (Corporate / Diplomatic / Gov)
             <ArrowRight className="h-3.5 w-3.5" />
