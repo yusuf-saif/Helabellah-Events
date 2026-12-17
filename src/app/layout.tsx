@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
 import { ConciergeProvider } from "@/components/ConciergeContext";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { PageFX } from "@/components/PageFX";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -90,6 +91,7 @@ export default function RootLayout({
           <ConciergeProvider>
             <Navbar />
             <main className="flex-1">{children}</main>
+            <PageFX />
             <Footer />
             <FloatingWhatsApp />
             <ConciergeDrawer />
